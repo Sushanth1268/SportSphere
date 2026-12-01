@@ -1,0 +1,10 @@
+@inject CampusStore Store
+<article class="event-card">
+    <div class="event-art @Item.ArtClass"><span class="sport-pill">@Item.Sport</span><span class="format-pill">@Item.Format</span><i class="bi bi-@Item.SportIcon" aria-hidden="true"></i></div>
+    <div class="event-body"><div class="split"><small class="date-line"><i class="bi bi-calendar3"></i> @Item.StartDate.ToString("dd MMM yyyy")</small><span class="pill @(Store.IsOpen(Item) ? "green" : "gray")">@Store.Availability(Item)</span></div>
+    <h3>@Item.Name</h3><p>@Item.Description</p><div class="event-meta"><span><i class="bi bi-geo-alt"></i> @Item.Venue</span><span><i class="bi bi-people"></i> @Store.Count(Item.Id)/@Item.MaxParticipants</span></div><button class="btn-dark wide" @onclick="() => OnSelect.InvokeAsync(Item.Id)">View event <i class="bi bi-arrow-up-right"></i></button></div>
+</article>
+@code {
+    [Parameter, EditorRequired] public Tournament Item { get; set; } = new();
+    [Parameter] public EventCallback<int> OnSelect { get; set; }
+}

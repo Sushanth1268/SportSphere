@@ -1,0 +1,8 @@
+@inject CampusStore Store
+<article class="fixture-card"><div class="split"><small>@Store.SportName(Item.TournamentId) · @Item.RoundName</small><span class="pill @Item.Status.ToLowerInvariant()">@Item.Status</span></div>
+<div class="fixture-team"><strong>@Item.ParticipantA</strong><b class="fixture-score">@(Item.ScoreA?.ToString() ?? "–")</b></div><div class="fixture-team"><strong>@Item.ParticipantB</strong><b class="fixture-score">@(Item.ScoreB?.ToString() ?? "–")</b></div>
+<div class="fixture-foot"><small>@Item.ScheduledAt.ToString("dd MMM · HH:mm")</small><small>@Store.Venue(Item)</small></div><button class="text-link" @onclick="() => OnSelect.InvokeAsync(Item.TournamentId)">@Store.EventName(Item.TournamentId) ↗</button></article>
+@code {
+    [Parameter, EditorRequired] public MatchFixture Item { get; set; } = new();
+    [Parameter] public EventCallback<int> OnSelect { get; set; }
+}
